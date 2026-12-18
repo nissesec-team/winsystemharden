@@ -2,20 +2,20 @@
 
 Free Windows hardening tool with one-click rollback. Windows 10 / 11.
 
-WinSystemHarden applies 33 hardening rules inspired by CIS Benchmarks and NSA guidelines. It blocks inbound traffic on high-risk ports, disables SMBv1 and other legacy protocols, and locks down services, accounts and permissions. If anything breaks, roll it back by batch.
+WinSystemHarden applies 34 hardening rules drawn from public baselines such as the CIS Benchmarks and NSA guidance. It blocks inbound traffic on high-risk ports, disables SMBv1 and other legacy protocols, turns off services you probably don't need, and switches on defenses Windows leaves off. If anything breaks, roll it back by batch.
 
 ## ✨ Key Features
 
-- **33 hardening rules** across Network, Service, System, Account and Permission.
-- **Three plans**: Standard (24 rules), Deep (all 33), Custom (pick your own).
+- **34 hardening rules** across Network (11), Service (6), System (8) and Account (9).
+- **Three plans**: Standard (24 rules), Deep (all 34), Custom (pick your own).
 - **One-click hardening**: apply every selected rule in a single run.
 - **Rollback by batch**: revert a batch and everything applied after it.
 - **Interrupted runs are recoverable**: if the app closes, crashes, or the machine reboots mid-batch, the next launch detects it and lets you resume or roll back.
-- **Inspired by CIS and NSA guidance**, adapted for real-world compatibility.
+- **No permission changes.** V1.5 does not touch file or registry ACLs at all.
 - **No account, no telemetry.** The only network call is the manual Check Update button, which fetches a version string.
 - **Free, no license key.**
 
-Nine of the 33 rules are Deep-plan only and are marked in orange in the UI. They carry compatibility risk, so read the label before enabling them.
+Ten of the 34 rules are Deep-plan only and are marked in orange in the UI. Two of them, NTLMv2 and SMB client signing, can cut off older devices that authenticate over SMB. Read the label before enabling them.
 
 ## 📥 Download
 
@@ -25,13 +25,19 @@ The installer is a standard Windows wizard. There is no silent install, so you c
 
 Requirements: Windows 10 or 11. .NET Framework 4.8 ships with both, nothing else to install.
 
-## 📘 User Guide
+## ⬆️ Upgrading from V1.4
 
-The PDF is included in the installer and also attached to each release on the [Releases](https://github.com/nissesec-team/winsystemharden/releases/latest) page.
+Install V1.5 over the old version. Settings and history stay in `%ProgramData%\WinSystemHarden`.
+
+V1.4 applied four file-permission rules that V1.5 removed. If any of them are still in place on your machine, V1.5 reverts them on first launch. Routine repairs are written to the log; anything that could not be repaired is reported once in a dialog, with the commands to run by hand. Launch the app once after installing and that step is done.
 
 ## 🔐 Security
 
-Every release lists its SHA-256 and a VirusTotal report on the [release page](https://github.com/nissesec-team/winsystemharden/releases/latest). If the hash you compute doesn't match the value shown there, don't run the file.
+Every release lists the SHA-256 of its installer on the [release page](https://github.com/nissesec-team/winsystemharden/releases/latest). If the hash you compute doesn't match the value shown there, don't run the file.
+
+```powershell
+Get-FileHash .\WinSystemHarden_Setup_V1.5.exe -Algorithm SHA256
+
 
 ## ⚖️ License & Source
 
