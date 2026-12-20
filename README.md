@@ -7,7 +7,7 @@ WinSystemHarden applies 34 hardening rules drawn from public baselines such as t
 ## ✨ Key Features
 
 - **34 hardening rules** across Network (11), Service (6), System (8) and Account (9).
-- **Three plans**: Standard (24 rules), Deep (all 34), Custom (pick your own).
+- **Three plans**: Standard (20 rules), Deep (all 34), Custom (pick your own).
 - **One-click hardening**: apply every selected rule in a single run.
 - **Rollback by batch**: revert a batch and everything applied after it.
 - **Interrupted runs are recoverable**: if the app closes, crashes, or the machine reboots mid-batch, the next launch detects it and lets you resume or roll back.
@@ -19,7 +19,7 @@ Ten of the 34 rules are Deep-plan only and are marked in orange in the UI. Two o
 
 ## 📥 Download
 
-Get the latest build, V1.5.1, from the [Releases](https://github.com/nissesec-team/winsystemharden/releases/latest) page.
+Get the latest build, V1.5.2, from the [Releases](https://github.com/nissesec-team/winsystemharden/releases/latest) page.
 
 The installer is a standard Windows wizard. There is no silent install, so you can see exactly what gets changed before it runs.
 
