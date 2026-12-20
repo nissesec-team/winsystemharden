@@ -2,7 +2,7 @@
 
 Free Windows hardening tool with one-click rollback.
 
-WinSystemHarden applies 34 hardening rules drawn from public baselines such as the CIS Benchmarks and NSA guidance. It blocks inbound traffic on high-risk ports, disables SMBv1 and other legacy protocols, turns off services you probably don't need, and switches on defenses Windows leaves off. If anything breaks, roll it back by batch.
+WinSystemHarden applies 34 hardening rules drawn from public baselines such as the CIS Benchmarks and NSA guidance. It blocks inbound traffic on high-risk ports, turns off services you probably don't need, and switches on defenses Windows leaves off. If anything breaks, roll it back by batch.
 
 ## ✨ Key Features
 
@@ -11,11 +11,12 @@ WinSystemHarden applies 34 hardening rules drawn from public baselines such as t
 - **One-click hardening**: apply every selected rule in a single run.
 - **Rollback by batch**: revert a batch and everything applied after it.
 - **Interrupted runs are recoverable**: if the app closes, crashes, or the machine reboots mid-batch, the next launch detects it and lets you resume or roll back.
+- **Proxy check at startup**: on a domain-joined machine, or one with a proxy or WPAD configured, the plan bar warns you before anything is applied.
 - **No permission changes.** This build does not touch file or registry ACLs at all.
 - **No account, no telemetry.** The only network call is the manual Check Update button, which fetches a version string.
 - **Free, no license key.**
 
-Ten of the 34 rules are Deep-plan only and are marked in orange in the UI. Two of them, NTLMv2 and SMB client signing, can cut off older devices that authenticate over SMB. Read the label before enabling them.
+Fourteen of the 34 rules are Deep-plan only and are marked in orange in the UI. They are the ones that can break older equipment or cut off access: SMBv1, Windows Script Host, administrative shares, WPAD auto-proxy discovery, NetBIOS, and NTLMv2 or SMB signing against older file servers. Read the label before enabling them.
 
 ## 📥 Download
 
@@ -27,7 +28,9 @@ Requirements: Windows 10 or 11. .NET Framework 4.8 ships with both, nothing else
 
 ## ⬆️ Upgrading
 
-**From V1.5 to V1.5.1.** Uninstall V1.5 first, then install V1.5.1. The installer separates 32-bit and 64-bit now, so V1.5.1 installs to `Program Files` while V1.5 went to `Program Files (x86)`. Installing over the old copy would keep the old location.
+**From V1.5.1.** Install over the top. Settings and history in `%ProgramData%\WinSystemHarden` are untouched. Machines that already ran the old Standard plan keep what they have; the new plan only changes what a fresh run applies.
+
+**From V1.5.** Uninstall V1.5 first, then install the current build. The installer separates 32-bit and 64-bit now, so it goes to `Program Files` while V1.5 went to `Program Files (x86)`. Installing over the old copy would keep the old location.
 
 **From V1.4.** Install over the old version. Settings and history stay in `%ProgramData%\WinSystemHarden`, and that does not change when you uninstall or upgrade.
 
@@ -38,13 +41,13 @@ V1.4 applied four file-permission rules that later builds removed. If any of the
 Every release lists the SHA-256 of its installer on the [release page](https://github.com/nissesec-team/winsystemharden/releases/latest). If the hash you compute doesn't match the value shown there, don't run the file.
 
 ```powershell
-Get-FileHash .\WinSystemHarden_Setup_V1.5.1.exe -Algorithm SHA256
+Get-FileHash .\WinSystemHarden_Setup_V1.5.2.exe -Algorithm SHA256
 ```
 
-For V1.5.1 it should read:
+For V1.5.2 it should read:
 
 ```
-826528933ADA00CA766D03711FDC333EF026DE534C592865B536B090E05ED268
+B552C2B24F904631B79F8C16AD6897728B8817B4FA5EC58712BE05E8729C610D
 ```
 
 ## ⚖️ License & Source
